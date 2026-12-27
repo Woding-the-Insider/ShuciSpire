@@ -1,0 +1,20 @@
+# 个人答题记录 / 备份文件，绝不进仓库、绝不上 Pages
+answers.jsonl
+progress.json
+flags.jsonl
+shucita_backup_*.json
+*.bak
+site/answers.jsonl
+site/progress.json
+site/flags.jsonl
+site/shucita_backup_*.json
+site/backup/
+site/personal/
+
+# Python / 系统杂项
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+*.tmp
+*.tmp.*

@@ -1,0 +1,13 @@
+{
+ "version": "v20261227-2219-f9ca3a4a",
+ "built_at": "2026-12-27T22:19:12+08:00",
+ "data_hash": "f9ca3a4aecdf6368",
+ "static_hash": "25bc83345b4df26d",
+ "banks": {
+  "words": 706,
+  "ce": 183,
+  "syn": 35,
+  "art": 30,
+  "if": 32
+ }
+}

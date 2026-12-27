@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f766e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="熟词塔">
+  <title>熟词塔</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="update-banner" class="update-banner" hidden>
+    <span>塔有新变化：新版本已就绪</span>
+    <button type="button" class="btn-mini" id="btn-update">刷新登塔</button>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <svg class="brand-spire" viewBox="0 0 512 512" aria-hidden="true">
+        <rect x="126" y="388" width="260" height="36" rx="10" fill="currentColor"/>
+        <rect x="166" y="328" width="180" height="66" rx="8" fill="currentColor"/>
+        <path d="M136 330 L376 330 L342 286 L170 286 Z" fill="currentColor"/>
+        <rect x="204" y="238" width="104" height="50" rx="6" fill="currentColor"/>
+        <path d="M174 240 L338 240 L310 198 L202 198 Z" fill="currentColor"/>
+        <rect x="248" y="128" width="16" height="72" rx="4" fill="currentColor"/>
+        <circle cx="256" cy="116" r="15" fill="currentColor"/>
+        <rect x="238" y="346" width="36" height="30" rx="6" fill="#f59e0b"/>
+        <rect x="244" y="252" width="24" height="22" rx="5" fill="#f59e0b"/>
+      </svg>
+      <span class="brand-name">熟词塔</span><span class="brand-tag">爬塔背词</span>
+    </div>
+    <nav class="nav" aria-label="主导航">
+      <button type="button" class="nav-btn" id="nav-home" data-view="home">营地</button>
+      <button type="button" class="nav-btn" id="nav-records" data-view="records">记录</button>
+      <button type="button" class="nav-btn" id="nav-backup" data-view="backup">备份</button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <!-- 首页（营地） -->
+    <section id="view-home" class="view">
+      <div id="art-missing" class="banner banner-warn" hidden>
+        <div class="banner-title" id="art-missing-title">冠词可数题库暂缺</div>
+        <div id="art-missing-text"></div>
+      </div>
+      <div id="if-missing" class="banner banner-warn" hidden>
+        <div class="banner-title" id="if-missing-title">接口与时态题库暂缺</div>
+        <div id="if-missing-text"></div>
+      </div>
+      <div id="ce-missing" class="banner banner-warn" hidden>
+        <div class="banner-title" id="ce-missing-title">小词题库缺失</div>
+        <div id="ce-missing-text"></div>
+      </div>
+      <div id="syn-missing" class="banner banner-warn" hidden>
+        <div class="banner-title" id="syn-missing-title">近义辨析题库缺失</div>
+        <div id="syn-missing-text"></div>
+      </div>
+      <div id="bank-missing" class="banner banner-bad" hidden>
+        <div class="banner-title">词库缺失</div>
+        <div id="bank-missing-text"></div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-kicker">SPIRE RUN · 一局 20 层</div>
+        <div class="hero-title">今天也来爬一层塔</div>
+        <div class="hero-sub">答对升 1 档，答错归 0 档且下局优先进牌堆 —— 熟词越打越熟。</div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="btn-start">开始爬塔（20 层）</button>
+          <button type="button" class="btn btn-ghost" id="btn-resume" hidden>继续未完成的爬塔</button>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="st-total">–</div>
+          <div class="stat-label">累计答题</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="st-acc">–</div>
+          <div class="stat-label">总正确率</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="st-mastered">–</div>
+          <div class="stat-label">已掌握（档≥3）</div>
+        </div>
+      </div>
+
+      <h2 class="section-title">分题型战绩</h2>
+      <div class="type-grid" id="type-grid">
+        <div class="type-card" data-t="T1"><div class="type-name">T1 句中选义</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T2"><div class="type-name">T2 义项选句</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T3"><div class="type-name">T3 中文选词（已停出）</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T4"><div class="type-name">T4 短动词搭配</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T5"><div class="type-name">T5 中译英小词</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T6"><div class="type-name">T6 近义与易混词</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T7"><div class="type-name">T7 冠词可数</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+        <div class="type-card" data-t="T8"><div class="type-name">T8 接口与时态</div><div class="type-val">–</div><div class="type-sub">–</div></div>
+      </div>
+
+      <div class="bank-line" id="bank-line">词库信息加载中…</div>
+      <div class="bank-line" id="ce-bank-line">小词题库加载中…</div>
+      <div class="bank-line" id="syn-bank-line">近义辨析题库加载中…</div>
+      <div class="bank-line" id="art-bank-line">冠词可数题库加载中…</div>
+      <div class="bank-line" id="if-bank-line">接口与时态题库加载中…</div>
+      <div class="bank-line" id="app-version"></div>
+      <div class="hint">每局 20 题：T1×4 · T2×1 · T4×3 · T5×3 · T6×3 · T7×3 · T8×3。纯本地离线运行，记录保存在本机浏览器，请定期导出备份。</div>
+    </section>
+
+    <!-- 答题 -->
+    <section id="view-quiz" class="view" hidden>
+      <div class="quiz-top">
+        <div class="quiz-progress-text" id="q-progress">第 1 / 20 层</div>
+        <div class="quiz-right">
+          <span class="streak" id="q-streak" hidden>连击 ×0</span>
+          <span class="badge" id="q-badge">T1</span>
+        </div>
+      </div>
+      <div class="progressbar"><div class="progressbar-fill" id="q-bar"></div></div>
+
+      <div id="q-card" class="card q-card">
+        <div class="q-prompt" id="q-prompt"></div>
+        <div class="q-stem" id="q-stem"></div>
+        <div class="q-divider" id="q-divider"></div>
+        <div class="options" id="q-options"></div>
+        <div id="q-explanation"></div>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="button" class="btn btn-ghost" id="btn-quit">回到营地</button>
+      </div>
+
+      <div id="finish-panel" class="card finish-panel" hidden>
+        <div class="finish-title" id="finish-title">本局完成</div>
+        <div class="finish-score" id="finish-score"></div>
+        <div class="finish-sub" id="finish-sub"></div>
+        <button type="button" class="btn btn-primary" id="btn-again">再爬一局</button>
+        <button type="button" class="btn btn-ghost" id="btn-finish-home">回营地看统计</button>
+      </div>
+    </section>
+
+    <!-- 记录 -->
+    <section id="view-records" class="view" hidden>
+      <div class="rec-controls">
+        <div class="seg" role="tablist">
+          <button type="button" class="seg-btn active" id="rec-mode-wrong" data-mode="wrong">错题</button>
+          <button type="button" class="seg-btn" id="rec-mode-recent" data-mode="recent">最近记录</button>
+        </div>
+        <div class="chips" id="rec-chips">
+          <button type="button" class="chip active" data-qtype="">全部</button>
+          <button type="button" class="chip" data-qtype="T1">T1</button>
+          <button type="button" class="chip" data-qtype="T2">T2</button>
+          <button type="button" class="chip" data-qtype="T3" title="T3 中文选词（已停出，仅历史记录）">T3</button>
+          <button type="button" class="chip" data-qtype="T4">T4</button>
+          <button type="button" class="chip" data-qtype="T5" title="T5 中译英小词">中译英小词</button>
+          <button type="button" class="chip" data-qtype="T6" title="T6 近义与易混词">近义辨析</button>
+          <button type="button" class="chip" data-qtype="T7" title="T7 冠词可数">冠词可数</button>
+          <button type="button" class="chip" data-qtype="T8" title="T8 接口与时态">接口与时态</button>
+        </div>
+      </div>
+      <div id="rec-list" class="rec-list"></div>
+    </section>
+
+    <!-- 备份 -->
+    <section id="view-backup" class="view" hidden>
+      <div class="card backup-card">
+        <h2 class="section-title">导出记录</h2>
+        <div class="backup-summary" id="backup-summary">统计中…</div>
+        <button type="button" class="btn btn-primary" id="btn-export-all">导出全部备份（.json）</button>
+        <button type="button" class="btn btn-ghost" id="btn-copy-backup">复制备份 JSON（兜底）</button>
+        <div class="hint">文件名 shucita_backup_YYYY-MM-DD.json，含 progress / answers / flags；手机上下载后请另存到网盘或发给自己，避免清缓存丢失。</div>
+        <details class="backup-details">
+          <summary>单独导出三个原格式文件</summary>
+          <div class="backup-detail-btns">
+            <button type="button" class="btn btn-ghost btn-small" id="btn-export-answers">answers.jsonl</button>
+            <button type="button" class="btn btn-ghost btn-small" id="btn-export-progress">progress.json</button>
+            <button type="button" class="btn btn-ghost btn-small" id="btn-export-flags">flags.jsonl</button>
+          </div>
+        </details>
+      </div>
+
+      <div class="card backup-card">
+        <h2 class="section-title">导入记录</h2>
+        <div class="hint">支持本应用导出的 shucita_backup_*.json，也支持电脑旧版的 progress.json / answers.jsonl / flags.jsonl（可一次多选）。</div>
+        <label class="file-pick">
+          <input type="file" id="import-file" multiple accept=".json,.jsonl,.txt,application/json">
+          <span>选择要导入的文件（可多选）</span>
+        </label>
+        <div class="file-list" id="import-file-list"></div>
+        <label class="overwrite-check">
+          <input type="checkbox" id="import-overwrite">
+          <span>覆盖当前设备记录（需二次确认；默认关闭＝智能合并）</span>
+        </label>
+        <button type="button" class="btn btn-primary" id="btn-import">开始导入</button>
+        <div class="hint">智能合并：answers 按 cid 去重、progress 按 last 时间戳取较新、flags 按 (ts, key, note) 去重。</div>
+        <div class="import-result" id="import-result" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal-mask" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-title" id="modal-title"></div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-actions" id="modal-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
