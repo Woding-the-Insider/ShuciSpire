@@ -1,5 +1,5 @@
 /* 熟词塔 Service Worker —— 构建时由 build_pages.py 改写 BUILD_VERSION */
-const BUILD_VERSION = 'v20261229-1832-9cf32caa';
+const BUILD_VERSION = 'v20261230-1818-e2982300';
 const CACHE_NAME = 'shucita-' + BUILD_VERSION;
 
 // 静态外壳：cache-first
