@@ -1,10 +1,10 @@
 {
- "version": "v20261230-1818-e2982300",
- "built_at": "2026-12-30T18:18:55+08:00",
- "data_hash": "e2982300c3f29896",
- "static_hash": "25bc83345b4df26d",
+ "version": "v20270101-1248-4d3eb001",
+ "built_at": "2027-01-01T12:48:32+08:00",
+ "data_hash": "4d3eb001c8f1ee6f",
+ "static_hash": "10f7db5b55ad8934",
  "banks": {
-  "words": 720,
+  "words": 721,
   "ce": 186,
   "syn": 35,
   "art": 30,

@@ -388,6 +388,15 @@
 
   /* ---------------- 选项构建 ---------------- */
 
+  // 池子兜底拉来的干扰项：词性与题干词不同的，补「（v.）」这类词性标（与 alt 里「评价；评级（v.）」同一写法）
+  function poolSense(x, e) {
+    var s = String(x.sense == null ? '' : x.sense).trim();
+    var pos = String(x.pos == null ? '' : x.pos).trim();
+    if (!s || !pos || pos === e.pos) return s;
+    if (/（(?:n|v|a|adv|prep|conj|phr)\.?）$/.test(s)) return s;
+    return s + '（' + pos + '）';
+  }
+
   function buildT1Options(e, entries) {
     var correct = e.sense;
     var opts = [correct];
@@ -410,14 +419,14 @@
         return x.kind !== 'pair' && headNorm(x.head) !== myHead && x.field === e.field;
       });
       shuffle(pool);
-      for (var j = 0; j < pool.length && opts.length < 4; j++) add(pool[j].sense);
+      for (var j = 0; j < pool.length && opts.length < 4; j++) add(poolSense(pool[j], e));
     }
     if (opts.length < 4) {
       var pool2 = entries.filter(function (x) {
         return x.kind !== 'pair' && headNorm(x.head) !== myHead;
       });
       shuffle(pool2);
-      for (var k = 0; k < pool2.length && opts.length < 4; k++) add(pool2[k].sense);
+      for (var k = 0; k < pool2.length && opts.length < 4; k++) add(poolSense(pool2[k], e));
     }
     if (opts.length < 4) return null;
     shuffle(opts);
